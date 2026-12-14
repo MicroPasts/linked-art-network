@@ -10,7 +10,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: resolve(__dirname, 'dist-demo'),
+    outDir: resolve(__dirname, 'docs'),
     emptyOutDir: true,
     target: 'es2022',
     sourcemap: true,

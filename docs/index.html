@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@micropasts/linked-art-network — Cross-Record Linked Art Network Explorer</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --border: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-soft: #1e293b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    nav {
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a.active, .nav-links a:hover {
+      color: var(--accent);
+    }
+    .hero {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px 24px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 8px 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .controls-bar label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select, button, input[type="file"] {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    linked-art-network {
+      height: min(74vh, 720px);
+      min-height: 540px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .event-log {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .event-log pre {
+      margin: 6px 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/main-BeY_ikc3.js"></script>
+</head>
+<body>
+  <nav aria-label="Primary Navigation">
+    <a class="brand" href="./index.html">@micropasts/linked-art-network</a>
+    <div class="nav-links">
+      <a href="./index.html" class="active">Explorer</a>
+      <a href="./docs.html">Documentation</a>
+      <a href="./api.html">API Reference</a>
+      <a href="https://github.com/MicroPasts/linked-art-network" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button id="btn-theme">Toggle Theme</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Cross-Record Linked Art Network Explorer</h1>
+      <p>Uncover shared actors, dealer-to-museum pipelines, excavation campaigns, and provenance clusters across multi-record Linked Art JSON-LD collections — with zero runtime dependencies.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="controls-bar" aria-label="Dataset and Pathfinder Controls">
+      <label for="dataset-select">Dataset:</label>
+      <select id="dataset-select">
+        <option value="getty-modern">Getty Museum Live Linked Art Bundle (10 records, 1850–1930)</option>
+        <option value="paintings">European Paintings Provenance (Getty / NGA / Rijksmuseum / Frick)</option>
+        <option value="archaeology">Archaeological Excavation Network (Sutton Hoo &amp; Verulamium)</option>
+      </select>
+
+      <label for="path-source">Find Connection:</label>
+      <select id="path-source" aria-label="Path start entity" style="max-width:220px"></select>
+      <span>→</span>
+      <select id="path-target" aria-label="Path end entity" style="max-width:220px"></select>
+      <button id="btn-find-path" class="primary">Find Path</button>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload Linked Art JSON-LD files">
+        Drop `.json` / `.jsonld` files here or click to load
+        <input id="file-input" type="file" accept=".json,.jsonld" multiple hidden />
+      </div>
+    </section>
+
+    <section id="quick-paths" class="controls-bar" aria-label="Suggested Connections" style="padding:8px 16px;font-size:12px;gap:8px"></section>
+
+    <linked-art-network id="explorer" theme="auto"></linked-art-network>
+
+    <section class="features" aria-label="Key Capabilities">
+      <div class="feature-card">
+        <h3>Domain-Meaningful Projections</h3>
+        <p>Switch seamlessly between Bipartite Object–Actor–Place graphs, weighted Actor-to-Actor networks, and k-hop Ego subgraphs.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Bridge-Actor Analytics</h3>
+        <p>Client-side Brandes betweenness centrality highlights key dealers, auction houses, and excavators linking provenance clusters.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Gephi &amp; GraphML Ready</h3>
+        <p>Export any filtered or projected subgraph directly to GraphML, GEXF 1.3, RFC 4180 CSV, or Linked Art JSON-LD.</p>
+      </div>
+      <div class="feature-card">
+        <h3>WCAG 2.2 AA Accessible</h3>
+        <p>Includes a keyboard-navigable tabular adjacency matrix toggle and ARIA live announcements for every interaction.</p>
+      </div>
+    </section>
+
+    <section class="event-log" aria-label="Ecosystem Event Stream">
+      <strong>Ecosystem CustomEvent Stream (<code>micropasts:*</code>)</strong>
+      <pre id="event-output">Waiting for interaction…</pre>
+    </section>
+  </main>
+
+</body>
+</html>

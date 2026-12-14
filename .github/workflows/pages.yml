@@ -27,7 +27,7 @@ jobs:
       - run: npm run build:demo
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-demo
+          path: docs
 
   deploy:
     environment:

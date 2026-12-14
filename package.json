@@ -1,0 +1,64 @@
+{
+  "name": "@micropasts/linked-art-network",
+  "version": "0.1.0",
+  "description": "Cross-record Linked Art actor, provenance, and collection network explorer web component and headless graph engine",
+  "license": "MIT",
+  "author": "MicroPasts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MicroPasts/linked-art-network.git"
+  },
+  "homepage": "https://micropasts.github.io/linked-art-network/",
+  "type": "module",
+  "main": "./dist/linked-art-network.umd.cjs",
+  "module": "./dist/linked-art-network.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/linked-art-network.js",
+      "require": "./dist/linked-art-network.umd.cjs"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/linked-art-network.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "linked-art",
+    "cidoc-crm",
+    "provenance",
+    "network-graph",
+    "web-component",
+    "museum",
+    "archaeology",
+    "iiif",
+    "json-ld",
+    "micropasts"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "vite build && npm run build:types",
+    "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "preview": "vite preview --config vite.demo.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "happy-dom": "^17.4.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true,
+    "esbuild@0.25.12": true
+  }
+}

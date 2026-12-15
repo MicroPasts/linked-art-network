@@ -11,7 +11,6 @@ const pathSource = document.getElementById('path-source') as HTMLSelectElement;
 const pathTarget = document.getElementById('path-target') as HTMLSelectElement;
 const quickPaths = document.getElementById('quick-paths') as HTMLElement;
 const btnFindPath = document.getElementById('btn-find-path') as HTMLButtonElement;
-const btnTheme = document.getElementById('btn-theme') as HTMLButtonElement;
 const dropzone = document.getElementById('dropzone') as HTMLDivElement;
 const fileInput = document.getElementById('file-input') as HTMLInputElement;
 const eventOutput = document.getElementById('event-output') as HTMLPreElement;
@@ -155,11 +154,6 @@ btnFindPath.addEventListener('click', () => {
   if (pathSource.value && pathTarget.value) {
     explorer.findPath(pathSource.value, pathTarget.value);
   }
-});
-
-btnTheme.addEventListener('click', () => {
-  const current = explorer.getAttribute('theme');
-  explorer.setAttribute('theme', current === 'dark' ? 'light' : 'dark');
 });
 
 async function handleFiles(files: FileList | null) {

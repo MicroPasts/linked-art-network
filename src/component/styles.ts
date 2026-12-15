@@ -1,23 +1,24 @@
 export const COMPONENT_STYLES = `
 :host {
-  --la-net-bg: #f8fafc;
+  --la-net-bg: #f8f7fc;
   --la-net-surface: #ffffff;
-  --la-net-surface-alt: #f1f5f9;
-  --la-net-border: #cbd5e1;
-  --la-net-text: #0f172a;
-  --la-net-text-muted: #475569;
-  --la-net-accent: #2563eb;
-  --la-net-accent-hover: #1d4ed8;
+  --la-net-surface-alt: #f5f5f4;
+  --la-net-border: #e7e5e4;
+  --la-net-text: #120d1a;
+  --la-net-text-muted: #57534e;
+  --la-net-accent: #2c1f6d;
+  --la-net-accent-hover: #211654;
+  --la-net-link: #2c1f6d;
   --la-net-object: #0284c7;
   --la-net-person: #d97706;
   --la-net-group: #7c3aed;
   --la-net-place: #059669;
   --la-net-set: #db2777;
   --la-net-edge: #94a3b8;
-  --la-net-edge-highlight: #2563eb;
-  --la-net-focus: #2563eb;
-  --la-net-radius: 10px;
-  --la-net-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --la-net-edge-highlight: #2c1f6d;
+  --la-net-focus: #2c1f6d;
+  --la-net-radius: 12px;
+  --la-net-font: "Public Sans", system-ui, -apple-system, sans-serif;
 
   display: block;
   font-family: var(--la-net-font);
@@ -30,30 +31,34 @@ export const COMPONENT_STYLES = `
 }
 
 :host([theme="dark"]) {
-  --la-net-bg: #0f172a;
-  --la-net-surface: #1e293b;
-  --la-net-surface-alt: #0f172a;
-  --la-net-border: #334155;
-  --la-net-text: #f8fafc;
-  --la-net-text-muted: #94a3b8;
-  --la-net-accent: #3b82f6;
-  --la-net-accent-hover: #60a5fa;
+  --la-net-bg: #0f0c1a;
+  --la-net-surface: #18132b;
+  --la-net-surface-alt: #251d42;
+  --la-net-border: #3c3163;
+  --la-net-text: #f3f1fa;
+  --la-net-text-muted: #c1b9d8;
+  --la-net-accent: #5b48b8;
+  --la-net-accent-hover: #6e5ad0;
+  --la-net-link: #c4b5fd;
   --la-net-edge: #64748b;
-  --la-net-edge-highlight: #60a5fa;
+  --la-net-edge-highlight: #c4b5fd;
+  --la-net-focus: #c4b5fd;
 }
 
 @media (prefers-color-scheme: dark) {
   :host([theme="auto"]) {
-    --la-net-bg: #0f172a;
-    --la-net-surface: #1e293b;
-    --la-net-surface-alt: #0f172a;
-    --la-net-border: #334155;
-    --la-net-text: #f8fafc;
-    --la-net-text-muted: #94a3b8;
-    --la-net-accent: #3b82f6;
-    --la-net-accent-hover: #60a5fa;
+    --la-net-bg: #0f0c1a;
+    --la-net-surface: #18132b;
+    --la-net-surface-alt: #251d42;
+    --la-net-border: #3c3163;
+    --la-net-text: #f3f1fa;
+    --la-net-text-muted: #c1b9d8;
+    --la-net-accent: #5b48b8;
+    --la-net-accent-hover: #6e5ad0;
+    --la-net-link: #c4b5fd;
     --la-net-edge: #64748b;
-    --la-net-edge-highlight: #60a5fa;
+    --la-net-edge-highlight: #c4b5fd;
+    --la-net-focus: #c4b5fd;
   }
 }
 
@@ -415,7 +420,7 @@ canvas:active {
   border: none;
   background: none;
   padding: 0;
-  color: var(--la-net-accent);
+  color: var(--la-net-link);
   font-weight: 600;
   text-align: left;
   cursor: pointer;

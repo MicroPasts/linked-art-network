@@ -4,77 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — @micropasts/linked-art-network</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120;
-        --surface: #111827;
-        --border: #1e293b;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --accent: #3b82f6;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    nav {
-      padding: 14px 28px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .brand { font-weight: 700; font-size: 16px; color: var(--text); text-decoration: none; }
-    .nav-links { display: flex; gap: 18px; font-size: 14px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
-    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
-    main {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 36px 24px 64px;
-    }
-    h1 { font-size: 28px; letter-spacing: -0.02em; margin-top: 0; }
-    h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    pre {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      overflow-x: auto;
-      font-size: 13px;
-    }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  </style>
+  <link rel="icon" type="image/jpeg" href="./micropasts-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/theme-D_l11Rjo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/theme-Blf61IrC.css">
 </head>
 <body>
-  <nav aria-label="Primary Navigation">
-    <a class="brand" href="./index.html">@micropasts/linked-art-network</a>
-    <div class="nav-links">
-      <a href="./index.html">Explorer</a>
-      <a href="./docs.html" class="active">Documentation</a>
-      <a href="./api.html">API Reference</a>
-      <a href="https://github.com/MicroPasts/linked-art-network" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./micropasts-logo.jpg" alt="" />
+        <div>
+          <div class="brand-title">@micropasts/linked-art-network</div>
+          <p class="subtitle">Cross-Record Linked Art Network Explorer</p>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="./index.html">Explorer</a>
+        <a href="./docs.html" class="active" aria-current="page">Documentation</a>
+        <a href="./api.html">API Reference</a>
+        <a href="https://github.com/MicroPasts/linked-art-network" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="btn-theme" class="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Toggle light/dark mode">
+          <svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
+          <svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+        </button>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main>
+  <main id="main-content" class="document">
     <h1>Documentation</h1>
     <p><code>@micropasts/linked-art-network</code> extracts and visualizes multi-record relationship networks from <a href="https://linked.art/">Linked Art</a> JSON-LD collections.</p>
 
@@ -125,5 +86,11 @@ const gephiXml = exportGEXF(actors);</code></pre>
       <li>IIIF / Activity Streams <code>OrderedCollection</code> and <code>OrderedCollectionPage</code> feeds</li>
     </ul>
   </main>
+  <footer class="app-footer">
+    Built by <strong>MicroPasts</strong> &middot; MIT License &middot;
+    <a href="./docs.html">Documentation</a> &middot;
+    <a href="https://github.com/MicroPasts/linked-art-network" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 A modular, framework-agnostic TypeScript web component (`<linked-art-network>`) and headless graph extraction engine for exploring **cross-record actor, provenance, and collection networks** from [Linked Art](https://linked.art/) JSON-LD datasets.
 
-- **Live Demo:** https://micropasts.github.io/linked-art-network/
+- **Live Demo:** https://micropasts.github.io/linked-art-network/ — explore the overview or launch the interactive explorer with sample datasets or your own JSON-LD.
 - **Zero Runtime Dependencies:** Lightweight deterministic force-directed & radial layout engine, Brandes betweenness centrality, and label-propagation community detection.
 - **Ecosystem Ready:** Emits standard `micropasts:*` CustomEvents for seamless orchestration with `@micropasts/linked-art-viewer`, `@micropasts/provenance-timeline`, and `@micropasts/linked-art-geotrail`.
 - **Accessible (WCAG 2.2 AA):** Built-in keyboard-navigable Tabular Matrix / Adjacency List toggle, ARIA live status announcements, and high-contrast light/dark themes.

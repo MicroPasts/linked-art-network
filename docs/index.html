@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-Cl9ua932.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/theme-D_l11Rjo.js">
-  <link rel="stylesheet" crossorigin href="./assets/theme-Blf61IrC.css">
+  <script type="module" crossorigin src="./assets/main-DLSf7Mhz.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/theme-gRSGmSRC.js">
+  <link rel="stylesheet" crossorigin href="./assets/theme-B2OZ2Tzn.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -24,7 +24,8 @@
         </div>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a href="./index.html" class="active" aria-current="page">Explorer</a>
+        <a href="./index.html" class="active" aria-current="page">Overview</a>
+        <a href="#demo-playground">Explorer</a>
         <a href="./docs.html">Documentation</a>
         <a href="./api.html">API Reference</a>
         <a href="https://github.com/MicroPasts/linked-art-network" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -36,14 +37,67 @@
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero">
-      <div>
-        <span class="badge">Zero-Runtime-Dependency TypeScript</span>
-        <h1>Cross-Record Linked Art Network Explorer</h1>
-        <p>Uncover shared actors, dealer-to-museum pipelines, excavation campaigns, and provenance clusters across multi-record Linked Art JSON-LD collections — with zero runtime dependencies.</p>
+  <main id="main-content" class="landing">
+    <section class="landing-hero">
+      <div class="landing-hero-grid">
+        <div class="landing-copy">
+          <p class="section-kicker">For Linked Art JSON-LD collections</p>
+          <h1>Explore the connections <span>between collection records</span></h1>
+          <p class="landing-lede">Uncover shared actors, provenance networks and collection relationships across Linked Art records. Explore the graph, find connections and export your results.</p>
+          <div class="landing-actions">
+            <a class="landing-primary" href="#demo-playground">Launch explorer <span aria-hidden="true">→</span></a>
+            <a class="landing-secondary" href="./docs.html">Use it in your project</a>
+          </div>
+          <div class="landing-install"><code>npm install @micropasts/linked-art-network</code></div>
+          <ul class="landing-pills" aria-label="Capabilities">
+            <li>Linked Art</li>
+            <li>JSON-LD</li>
+            <li>Network analysis</li>
+            <li>GraphML &amp; GEXF</li>
+            <li>Web component</li>
+          </ul>
+        </div>
+        <div class="landing-preview">
+          <div class="preview-topbar">
+            <span><i aria-hidden="true"></i> Linked Art Network Explorer</span>
+            <span class="preview-status">Actual interface</span>
+          </div>
+          <img src="./network-explorer.png" alt="The network explorer showing relationships between objects, people and places" />
+        </div>
       </div>
     </section>
+
+    <section id="features" class="landing-section" aria-labelledby="features-heading">
+      <div class="section-heading">
+        <p class="section-kicker">Connect the records</p>
+        <h2 id="features-heading">See the bigger picture</h2>
+        <p>Explore the people, places and events that connect objects across collections.</p>
+      </div>
+      <div class="features">
+        <article class="feature-card">
+          <strong>01</strong>
+          <h3>Explore connected records</h3>
+          <p>Switch between object–actor–place graphs, actor networks and focused ego networks.</p>
+        </article>
+        <article class="feature-card">
+          <strong>02</strong>
+          <h3>Find meaningful paths</h3>
+          <p>Trace connections between entities and highlight the actors bridging provenance clusters.</p>
+        </article>
+        <article class="feature-card">
+          <strong>03</strong>
+          <h3>Use the results elsewhere</h3>
+          <p>Export graphs to GraphML, GEXF, CSV or Linked Art JSON-LD, or embed the web component.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo-playground" class="playground" aria-labelledby="playground-heading">
+      <div class="section-heading">
+        <p class="section-kicker">Interactive playground</p>
+        <h2 id="playground-heading">Explore a collection</h2>
+        <p>Choose a sample dataset or load your own Linked Art JSON-LD files to explore its network.</p>
+      </div>
 
     <section class="controls-bar" aria-label="Dataset and Pathfinder Controls">
       <label for="dataset-select">Dataset:</label>
@@ -69,28 +123,10 @@
 
     <linked-art-network id="explorer" theme="auto"></linked-art-network>
 
-    <section class="features" aria-label="Key Capabilities">
-      <div class="feature-card">
-        <h3>Domain-Meaningful Projections</h3>
-        <p>Switch seamlessly between Bipartite Object–Actor–Place graphs, weighted Actor-to-Actor networks, and k-hop Ego subgraphs.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Bridge-Actor Analytics</h3>
-        <p>Client-side Brandes betweenness centrality highlights key dealers, auction houses, and excavators linking provenance clusters.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Gephi &amp; GraphML Ready</h3>
-        <p>Export any filtered or projected subgraph directly to GraphML, GEXF 1.3, RFC 4180 CSV, or Linked Art JSON-LD.</p>
-      </div>
-      <div class="feature-card">
-        <h3>WCAG 2.2 AA Accessible</h3>
-        <p>Includes a keyboard-navigable tabular adjacency matrix toggle and ARIA live announcements for every interaction.</p>
-      </div>
-    </section>
-
     <section class="event-log" aria-label="Ecosystem Event Stream">
       <strong>Ecosystem CustomEvent Stream (<code>micropasts:*</code>)</strong>
       <pre id="event-output">Waiting for interaction…</pre>
+    </section>
     </section>
   </main>
 
